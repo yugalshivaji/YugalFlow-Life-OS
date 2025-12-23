@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YugalFlow Life OS | Ultimate Life Operating System</title>
+    
+    <!-- YugalFlow IP Protection -->
+    <!-- Powered by YugalFlow Engine v1.0 - Copyright 2025 YugalFlow -->
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Custom Styling -->
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --accent-color: #10b981;
+            --background-color: #f8fafc;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --card-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+            --card-hover-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Navbar Styling */
+        .navbar {
+            background-color: white;
+            box-shadow: var(--card-shadow);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .navbar-brand i {
+            color: var(--accent-color);
+        }
+        
+        .btn-premium {
+            background: linear-gradient(135deg, var(--primary-color), #3b82f6);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(30, 58, 138, 0.2);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .welcome-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            border-left: 5px solid var(--accent-color);
+        }
+        
+        .welcome-icon {
+            background-color: var(--accent-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        /* Analytics Cards */
+        .analytics-grid {
+            margin-bottom: 3rem;
+        }
+        
+        .metric-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            height: 100%;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            border-top: 4px solid transparent;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-hover-shadow);
+        }
+        
+        .metric-card.productivity {
+            border-top-color: #3b82f6;
+        }
+        
+        .metric-card.consistency {
+            border-top-color: var(--accent-color);
+        }
+        
+        .metric-card.finance {
+            border-top-color: #f59e0b;
+        }
+        
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .metric-title {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 0;
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0.5rem 0;
+        }
+        
+        .metric-change {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .change-positive {
+            color: var(--accent-color);
+        }
+        
+        .change-negative {
+            color: #ef4444;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 250px;
+            margin-top: 1rem;
+        }
+        
+        /* Loading Skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 4px;
+        }
+        
+        .skeleton-card {
+            height: 350px;
+            border-radius: 15px;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* Data Grid */
+        .data-grid {
+            margin-bottom: 3rem;
+        }
+        
+        .data-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .table-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem 0;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 2rem 0;
+            }
+            
+            .welcome-card {
+                padding: 1.5rem;
+            }
+            
+            .metric-value {
+                font-size: 1.5rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        /* Utility Classes */
+        .text-accent {
+            color: var(--accent-color) !important;
+        }
+        
+        .bg-primary-light {
+            background-color: #f0f9ff;
+        }
+        
+        .rounded-lg {
+            border-radius: 15px;
+        }
+        
+        .shadow-sm {
+            box-shadow: var(--card-shadow) !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-infinity"></i>
+                YugalFlow
+            </a>
+            
+            <button class="btn btn-premium ms-auto">
+                <i class="fas fa-crown me-2"></i>Buy Premium
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="welcome-card">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h1 class="mb-2">Welcome back, <span class="text-accent" id="userName">Productivity Master</span>!</h1>
+                        <p class="text-muted mb-0">Here's your life at a glance. Everything you need to optimize your day.</p>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <div class="d-inline-flex align-items-center bg-primary-light p-3 rounded-lg">
+                            <div class="welcome-icon me-3">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0" id="productivityScore">--</h5>
+                                <small>Productivity Score</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Analytics Grid -->
+        <section class="analytics-grid">
+            <h2 class="mb-4">Life Analytics Dashboard</h2>
+            
+            <div class="row g-4" id="analyticsCards">
+                <!-- Loading Skeletons -->
+                <div class="col-lg-4">
+                    <div class="skeleton skeleton-card"></div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="skeleton skeleton-card"></div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="skeleton skeleton-card"></div>
+                </div>
+            </div>
+            
+            <!-- Actual Cards (Hidden by default) -->
+            <div class="row g-4 d-none" id="actualCards">
+                <!-- Card 1: Productivity -->
+                <div class="col-lg-4">
+                    <div class="metric-card productivity">
+                        <div class="metric-header">
+                            <h3 class="metric-title">
+                                <i class="fas fa-tasks me-2"></i>Productivity
+                            </h3>
+                            <span class="badge bg-primary">This Week</span>
+                        </div>
+                        
+                        <div class="metric-value" id="completionRate">--</div>
+                        <div class="metric-change" id="productivityChange">
+                            <i class="fas fa-arrow-up change-positive"></i>
+                            <span class="change-positive">Loading...</span>
+                            <span>from last week</span>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <canvas id="productivityChart"></canvas>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <small class="text-muted">
+                                <i class="fas fa-check-circle me-1 text-success"></i>
+                                <span id="completedTasks">0</span> tasks completed of 
+                                <span id="totalTasks">0</span>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 2: Consistency -->
+                <div class="col-lg-4">
+                    <div class="metric-card consistency">
+                        <div class="metric-header">
+                            <h3 class="metric-title">
+                                <i class="fas fa-fire me-2"></i>Consistency
+                            </h3>
+                            <span class="badge bg-success">Habits</span>
+                        </div>
+                        
+                        <div class="metric-value" id="consistencyRate">--</div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <small class="text-muted">Current Streak</small>
+                                <div class="h4 mb-0" id="currentStreak">0 days</div>
+                            </div>
+                            <div class="text-end">
+                                <small class="text-muted">Best Streak</small>
+                                <div class="h4 mb-0" id="maxStreak">0 days</div>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <canvas id="consistencyChart"></canvas>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <small class="text-muted">
+                                <i class="fas fa-calendar-check me-1 text-success"></i>
+                                <span id="habitChecks">0</span> habits tracked this month
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 3: Finance -->
+                <div class="col-lg-4">
+                    <div class="metric-card finance">
+                        <div class="metric-header">
+                            <h3 class="metric-title">
+                                <i class="fas fa-chart-line me-2"></i>Finance
+                            </h3>
+                            <span class="badge bg-warning">This Month</span>
+                        </div>
+                        
+                        <div class="metric-value" id="netWorth">--</div>
+                        <div class="metric-change" id="financeChange">
+                            <i class="fas fa-arrow-up change-positive"></i>
+                            <span class="change-positive">Loading...</span>
+                            <span>from last month</span>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <canvas id="financeChart"></canvas>
+                        </div>
+                        
+                        <div class="row mt-3">
+                            <div class="col-6">
+                                <small class="text-muted">Income</small>
+                                <div class="h6 text-success" id="monthlyIncome">$0</div>
+                            </div>
+                            <div class="col-6 text-end">
+                                <small class="text-muted">Expenses</small>
+                                <div class="h6 text-danger" id="monthlyExpense">$0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Data Tables Section -->
+        <section class="data-grid">
+            <div class="row g-4">
+                <!-- Recent Tasks -->
+                <div class="col-lg-6">
+                    <div class="data-table">
+                        <div class="table-header">
+                            <i class="fas fa-clipboard-list me-2"></i>Recent Tasks
+                        </div>
+                        <div class="p-3">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Task</th>
+                                            <th>Priority</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentTasks">
+                                        <!-- Tasks will be loaded here -->
+                                        <tr>
+                                            <td colspan="3" class="text-center py-4">
+                                                <div class="spinner-border text-primary" role="status">
+                                                    <span class="visually-hidden">Loading...</span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Transactions -->
+                <div class="col-lg-6">
+                    <div class="data-table">
+                        <div class="table-header">
+                            <i class="fas fa-exchange-alt me-2"></i>Recent Transactions
+                        </div>
+                        <div class="p-3">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Description</th>
+                                            <th>Amount</th>
+                                            <th>Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentTransactions">
+                                        <!-- Transactions will be loaded here -->
+                                        <tr>
+                                            <td colspan="3" class="text-center py-4">
+                                                <div class="spinner-border text-primary" role="status">
+                                                    <span class="visually-hidden">Loading...</span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Quick Stats -->
+        <section class="mb-5">
+            <div class="row g-3">
+                <div class="col-md-3 col-6">
+                    <div class="bg-white p-3 rounded-lg text-center shadow-sm">
+                        <div class="text-muted small">High Priority Tasks</div>
+                        <div class="h3 mb-0 text-danger" id="highPriorityCount">0</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="bg-white p-3 rounded-lg text-center shadow-sm">
+                        <div class="text-muted small">Habits Today</div>
+                        <div class="h3 mb-0 text-success" id="habitsToday">0/8</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="bg-white p-3 rounded-lg text-center shadow-sm">
+                        <div class="text-muted small">Savings Rate</div>
+                        <div class="h3 mb-0 text-accent" id="savingsRate">0%</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="bg-white p-3 rounded-lg text-center shadow-sm">
+                        <div class="text-muted small">Productivity Rank</div>
+                        <div class="h3 mb-0 text-primary" id="productivityRank">Top 20%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    © 2025 YugalFlow. All Rights Reserved. | Visit yugalflow.github.io
+                </div>
+                <div class="footer-links">
+                    <a href="#"><i class="fab fa-github me-1"></i> GitHub</a>
+                    <a href="#"><i class="fas fa-book me-1"></i> Documentation</a>
+                    <a href="#"><i class="fas fa-shield-alt me-1"></i> Privacy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // YugalFlow Engine v1.0 - Copyright 2025 YugalFlow
+        console.log('🚀 Powered by YugalFlow Engine v1.0');
+        console.log('📊 Ultimate Life Operating System Dashboard');
+        console.log('🔒 Licensed Product - Do not redistribute');
+        
+        // Configuration - REPLACE WITH YOUR WEB APP URL
+        const API_URL = 'https://script.google.com/macros/s/AKfycbyPK7iNtSnj5LqTMl-WVz9m5EIiTVVbdFFEUb89zSKaAz3_I_lu_UF4Po8qhl_nTqyi/exec';
+        
+        // Chart instances
+        let productivityChart = null;
+        let consistencyChart = null;
+        let financeChart = null;
+        
+        // DOM Elements
+        const analyticsCards = document.getElementById('analyticsCards');
+        const actualCards = document.getElementById('actualCards');
+        
+        /**
+         * Main initialization function
+         * Fetches data and renders the dashboard
+         */
+        async function initializeDashboard() {
+            try {
+                console.log('🔄 Fetching data from Life OS...');
+                
+                // Show loading state
+                showLoading();
+                
+                // Fetch data from Google Apps Script Web App
+                const response = await fetch(API_URL);
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    console.log('✅ Data loaded successfully');
+                    renderDashboard(data.data);
+                } else {
+                    throw new Error(data.message || 'Failed to load data');
+                }
+                
+            } catch (error) {
+                console.error('❌ Error loading dashboard:', error);
+                showError(error.message);
+            }
+        }
+        
+        /**
+         * Show loading skeleton animation
+         */
+        function showLoading() {
+            analyticsCards.classList.remove('d-none');
+            actualCards.classList.add('d-none');
+        }
+        
+        /**
+         * Show error message
+         */
+        function showError(message) {
+            analyticsCards.innerHTML = `
+                <div class="col-12">
+                    <div class="alert alert-danger" role="alert">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Error loading dashboard:</strong> ${message}
+                        <button class="btn btn-sm btn-outline-danger ms-3" onclick="initializeDashboard()">
+                            <i class="fas fa-redo me-1"></i>Retry
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        /**
+         * Render the dashboard with fetched data
+         */
+        function renderDashboard(metrics) {
+            // Hide loading skeletons, show actual cards
+            analyticsCards.classList.add('d-none');
+            actualCards.classList.remove('d-none');
+            
+            // Update text metrics
+            updateTextMetrics(metrics);
+            
+            // Initialize charts
+            initializeCharts(metrics);
+            
+            // Update data tables
+            updateDataTables(metrics);
+            
+            // Update last updated time
+            updateLastUpdated(metrics.overall.lastUpdated);
+            
+            console.log('🎉 Dashboard rendered successfully');
+        }
+        
+        /**
+         * Update all text-based metrics
+         */
+        function updateTextMetrics(metrics) {
+            // Task metrics
+            document.getElementById('completionRate').textContent = 
+                `${metrics.tasks.completionRate}%`;
+            document.getElementById('completedTasks').textContent = 
+                metrics.tasks.completed;
+            document.getElementById('totalTasks').textContent = 
+                metrics.tasks.total;
+            document.getElementById('highPriorityCount').textContent = 
+                metrics.tasks.byPriority.high;
+            
+            // Habit metrics
+            document.getElementById('consistencyRate').textContent = 
+                `${metrics.habits.consistencyRate}%`;
+            document.getElementById('currentStreak').textContent = 
+                `${metrics.habits.currentStreak} days`;
+            document.getElementById('maxStreak').textContent = 
+                `${metrics.habits.maxStreak} days`;
+            document.getElementById('habitChecks').textContent = 
+                `${metrics.habits.totalChecks}/${metrics.habits.totalPossible}`;
+            document.getElementById('habitsToday').textContent = 
+                `${metrics.habits.dailyCompletion[0] || 0}/8`;
+            
+            // Finance metrics
+            document.getElementById('netWorth').textContent = 
+                formatCurrency(metrics.finance.netWorth);
+            document.getElementById('monthlyIncome').textContent = 
+                formatCurrency(metrics.finance.income);
+            document.getElementById('monthlyExpense').textContent = 
+                formatCurrency(metrics.finance.expense);
+            document.getElementById('savingsRate').textContent = 
+                `${metrics.finance.savingsRate}%`;
+            
+            // Overall metrics
+            document.getElementById('productivityScore').textContent = 
+                `${metrics.overall.productivityScore}/100`;
+            
+            // Update trend indicators
+            updateTrendIndicators(metrics);
+        }
+        
+        /**
+         * Update trend arrows and colors
+         */
+        function updateTrendIndicators(metrics) {
+            // Mock trend data (in production, compare with previous period)
+            const productivityTrend = metrics.tasks.completionRate > 70 ? 'positive' : 'negative';
+            const financeTrend = metrics.finance.netWorth > 0 ? 'positive' : 'negative';
+            
+            const productivityChange = document.getElementById('productivityChange');
+            const financeChange = document.getElementById('financeChange');
+            
+            if (productivityTrend === 'positive') {
+                productivityChange.innerHTML = `
+                    <i class="fas fa-arrow-up change-positive"></i>
+                    <span class="change-positive">+12.5%</span>
+                    <span>from last week</span>
+                `;
+            } else {
+                productivityChange.innerHTML = `
+                    <i class="fas fa-arrow-down change-negative"></i>
+                    <span class="change-negative">-5.2%</span>
+                    <span>from last week</span>
+                `;
+            }
+            
+            if (financeTrend === 'positive') {
+                financeChange.innerHTML = `
+                    <i class="fas fa-arrow-up change-positive"></i>
+                    <span class="change-positive">+8.3%</span>
+                    <span>from last month</span>
+                `;
+            } else {
+                financeChange.innerHTML = `
+                    <i class="fas fa-arrow-down change-negative"></i>
+                    <span class="change-negative">-3.7%</span>
+                    <span>from last month</span>
+                `;
+            }
+            
+            // Update productivity rank based on score
+            const score = metrics.overall.productivityScore;
+            let rank = 'Beginner';
+            if (score >= 80) rank = 'Top 10%';
+            else if (score >= 70) rank = 'Top 20%';
+            else if (score >= 60) rank = 'Top 40%';
+            else if (score >= 50) rank = 'Average';
+            
+            document.getElementById('productivityRank').textContent = rank;
+        }
+        
+        /**
+         * Initialize all charts
+         */
+        function initializeCharts(metrics) {
+            // Destroy existing charts
+            if (productivityChart) productivityChart.destroy();
+            if (consistencyChart) consistencyChart.destroy();
+            if (financeChart) financeChart.destroy();
+            
+            // Chart 1: Productivity (Doughnut)
+            const productivityCtx = document.getElementById('productivityChart').getContext('2d');
+            productivityChart = new Chart(productivityCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Completed', 'Pending'],
+                    datasets: [{
+                        data: [
+                            metrics.tasks.completed,
+                            metrics.tasks.total - metrics.tasks.completed
+                        ],
+                        backgroundColor: [
+                            '#10b981', // Green for completed
+                            '#e5e7eb'  // Gray for pending
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.raw || 0;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = Math.round((value / total) * 100);
+                                    return `${label}: ${value} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Chart 2: Consistency (Bar)
+            const consistencyCtx = document.getElementById('consistencyChart').getContext('2d');
+            consistencyChart = new Chart(consistencyCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Habit Completion',
+                        data: metrics.habits.dailyCompletion,
+                        backgroundColor: '#10b981',
+                        borderRadius: 6,
+                        borderSkipped: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 8,
+                            ticks: {
+                                stepSize: 2,
+                                callback: function(value) {
+                                    return value + ' habits';
+                                }
+                            },
+                            grid: {
+                                drawBorder: false
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+            
+            // Chart 3: Finance (Line)
+            const financeCtx = document.getElementById('financeChart').getContext('2d');
+            
+            // Generate mock daily data for the chart
+            const dailyData = generateDailyFinanceData(metrics.finance);
+            
+            financeChart = new Chart(financeCtx, {
+                type: 'line',
+                data: {
+                    labels: dailyData.labels,
+                    datasets: [{
+                        label: 'Net Worth',
+                        data: dailyData.values,
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        pointBackgroundColor: '#f59e0b'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            ticks: {
+                                callback: function(value) {
+                                    return formatCurrency(value);
+                                }
+                            },
+                            grid: {
+                                drawBorder: false
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `Net Worth: ${formatCurrency(context.raw)}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        /**
+         * Update data tables with recent information
+         */
+        function updateDataTables(metrics) {
+            // Update recent tasks table (mock data for demonstration)
+            const tasksTable = document.getElementById('recentTasks');
+            tasksTable.innerHTML = '';
+            
+            const mockTasks = [
+                { name: 'Complete project proposal', priority: 'High', completed: true },
+                { name: 'Morning meditation', priority: 'Medium', completed: true },
+                { name: 'Book dentist appointment', priority: 'Medium', completed: false },
+                { name: 'Update portfolio', priority: 'High', completed: false },
+                { name: 'Weekly planning', priority: 'Low', completed: true }
+            ];
+            
+            mockTasks.forEach(task => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" ${task.completed ? 'checked' : ''}>
+                            <label class="form-check-label ${task.completed ? 'text-decoration-line-through text-muted' : ''}">
+                                ${task.name}
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge ${task.priority === 'High' ? 'bg-danger' : task.priority === 'Medium' ? 'bg-warning' : 'bg-success'}">
+                            ${task.priority}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge ${task.completed ? 'bg-success' : 'bg-secondary'}">
+                            ${task.completed ? 'Completed' : 'Pending'}
+                        </span>
+                    </td>
+                `;
+                tasksTable.appendChild(row);
+            });
+            
+            // Update recent transactions table
+            const transactionsTable = document.getElementById('recentTransactions');
+            transactionsTable.innerHTML = '';
+            
+            if (metrics.finance.recentTransactions && metrics.finance.recentTransactions.length > 0) {
+                metrics.finance.recentTransactions.forEach(transaction => {
+                    const row = document.createElement('tr');
+                    const isIncome = transaction.type === 'Income';
+                    
+                    row.innerHTML = `
+                        <td>
+                            <i class="fas ${isIncome ? 'fa-arrow-down text-success' : 'fa-arrow-up text-danger'} me-2"></i>
+                            ${transaction.description}
+                        </td>
+                        <td class="${isIncome ? 'text-success' : 'text-danger'} fw-bold">
+                            ${isIncome ? '+' : '-'}${formatCurrency(Math.abs(transaction.amount))}
+                        </td>
+                        <td class="text-muted">
+                            ${formatDate(transaction.date)}
+                        </td>
+                    `;
+                    transactionsTable.appendChild(row);
+                });
+            }
+        }
+        
+        /**
+         * Update last updated timestamp
+         */
+        function updateLastUpdated(timestamp) {
+            // Format timestamp for display
+            const date = new Date(timestamp);
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            
+            // You could display this somewhere if needed
+            console.log(`Dashboard last updated: ${date.toLocaleDateString('en-US', options)}`);
+        }
+        
+        /**
+         * Generate mock daily finance data for chart
+         */
+        function generateDailyFinanceData(financeMetrics) {
+            const labels = [];
+            const values = [];
+            let currentValue = financeMetrics.netWorth * 0.7; // Start at 70% of current
+            
+            for (let i = 30; i > 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                labels.push(date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+                
+                // Add some random variation
+                const change = (Math.random() - 0.5) * financeMetrics.netWorth * 0.1;
+                currentValue += change;
+                
+                // Ensure positive values
+                values.push(Math.max(currentValue, financeMetrics.netWorth * 0.5));
+            }
+            
+            // Add today's value
+            labels.push('Today');
+            values.push(financeMetrics.netWorth);
+            
+            return { labels, values };
+        }
+        
+        /**
+         * Format currency values
+         */
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+        
+        /**
+         * Format date strings
+         */
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+        
+        /**
+         * Auto-refresh data every 5 minutes
+         */
+        function startAutoRefresh() {
+            setInterval(() => {
+                console.log('🔄 Auto-refreshing dashboard data...');
+                initializeDashboard();
+            }, 5 * 60 * 1000); // 5 minutes
+        }
+        
+        /**
+         * Setup event listeners
+         */
+        function setupEventListeners() {
+            // Buy Premium button
+            document.querySelector('.btn-premium').addEventListener('click', function() {
+                alert('🚀 Premium features coming soon!\n\nUpgrade for:\n• Advanced analytics\n• Custom integrations\n• Priority support\n• And more!');
+            });
+            
+            // Manual refresh button (if error occurs)
+            const errorButtons = document.querySelectorAll('.btn-outline-danger');
+            errorButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if (e.target.closest('.btn-outline-danger')) {
+                        initializeDashboard();
+                    }
+                });
+            });
+        }
+        
+        /**
+         * Initialize everything when page loads
+         */
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🏁 Initializing YugalFlow Life OS Dashboard...');
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Initialize dashboard
+            initializeDashboard();
+            
+            // Start auto-refresh
+            startAutoRefresh();
+            
+            // Set random user name for personalization
+            const names = ['Productivity Master', 'Life Architect', 'Growth Champion', 'Efficiency Expert'];
+            const randomName = names[Math.floor(Math.random() * names.length)];
+            document.getElementById('userName').textContent = randomName;
+        });
+        
+    </script>
+</body>
+</html>
+
+
